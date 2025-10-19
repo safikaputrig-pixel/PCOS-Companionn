@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCOS Companion: Aplikasi Edukasi Interaktif</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e0f2f1, #b2dfdb); /* Teal gradient */
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: #004d40; /* Dark teal */
+            color: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .nav {
+            display: flex;
+            justify-content: space-around;
+            background: #80cbc4; /* Medium teal */
+            padding: 10px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        .nav button {
+            background: none;
+            border: none;
+            color: #004d40; /* Dark teal */
+            font-size: 14px;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+        .nav button:hover, .nav button.active {
+            background: #4db6ac; /* Lighter teal */
+            color: white;
+        }
+        .content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .card {
+            background: white;
+            margin: 10px 0;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h2 {
+            color: #00695c; /* Teal */
+            margin-top: 0;
+        }
+        .quiz .question {
+            margin: 15px 0;
+        }
+        .quiz input {
+            margin-right: 10px;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e8f5e8;
+            border-radius: 5px;
+            color: #2e7d32;
+        }
+        .footer {
+            background: #004d40; /* Dark teal */
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+        }
+        .tab {
+            display: none;
+        }
+        .tab.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>PCOS Companion</h1>
+        <p>Panduan Holistik, Edukasi, dan Kesejahteraan Diri</p>
+    </div>
+
+    <div class="nav">
+        <button onclick="showTab('home', this)" class="active">Beranda</button>
+        <button onclick="showTab('gejala', this)">Gejala</button>
+        <button onclick="showTab('penyebab', this)">Penyebab</button>
+        <button onclick="showTab('diagnosis', this)">Diagnosis</button>
+        <button onclick="showTab('pengobatan', this)">Pengobatan</button>
+        <button onclick="showTab('komplikasi', this)">Komplikasi</button>
+        <button onclick="showTab('pencegahan', this)">Pencegahan</button>
+        <button onclick="showTab('mitos', this)">Mitos & Fakta</button>
+        <button onclick="showTab('tips', this)">Tips Hidup</button>
+        <button onclick="showTab('kuis', this)">Kuis</button>
+    </div>
+
+    <div class="content">
+        <div id="home" class="tab active">
+            <div class="card">
+                <h2>Apa Itu PCOS?</h2>
+                <p>PCOS (Polycystic Ovary Syndrome) adalah kondisi kesehatan wanita yang umum terjadi, di mana ovarium menghasilkan hormon androgen (hormon pria) dalam jumlah berlebih. Ini dapat menyebabkan masalah seperti siklus menstruasi tidak teratur, pertumbuhan rambut berlebih, jerawat, dan kesulitan hamil. Nama "polycystic" berasal dari kista kecil yang sering terbentuk di ovarium, meskipun tidak semua wanita dengan PCOS memiliki kista tersebut.</p>
+                <p>PCOS mempengaruhi sekitar 1 dari 10 wanita usia subur di seluruh dunia. Penyebabnya belum sepenuhnya diketahui, tetapi melibatkan faktor genetik, resistensi insulin, dan gaya hidup. Jika tidak dikelola, PCOS dapat meningkatkan risiko diabetes tipe 2, penyakit jantung, dan masalah kesuburan.</p>
+                <p><strong>Penting:</strong> Informasi ini bersifat edukasi umum. Jika Anda mengalami gejala, konsultasikan dengan dokter untuk diagnosis dan pengobatan yang tepat.</p>
+            </div>
+        </div>
+
+        <div id="gejala" class="tab">
+            <div class="card">
+                <h2>Gejala PCOS</h2>
+                <ul>
+                    <li>📅 Siklus menstruasi tidak teratur atau tidak ada.</li>
+                    <li>🧴 Jerawat atau kulit berminyak.</li>
+                    <li>💇‍♀️ Pertumbuhan rambut berlebih (hirsutisme).</li>
+                    <li>⚖️ Kegemukan atau kesulitan menurunkan berat badan.</li>
+                    <li>🩺 Polikistik ovarium (dilihat melalui USG).</li>
+                    <li>👶 Masalah kesuburan.</li>
+                    <li>😴 Gangguan tidur seperti sleep apnea.</li>
+                    <li>🩸 Perubahan suasana hati atau depresi.</li>
+                </ul>
+                <p>Gejala ini dapat bervariasi dan tidak semua wanita mengalami semuanya. Beberapa gejala muncul sejak remaja.</p>
+            </div>
+        </div>
+
+        <div id="penyebab" class="tab">
+            <div class="card">
+                <h2>Penyebab PCOS</h2>
+                <p>Penyebab pasti PCOS belum diketahui, tetapi melibatkan faktor genetik dan hormonal:</p>
+                <ul>
+                    <li>🔬 Ketidakseimbangan hormon (tingginya androgen).</li>
+                    <li>🍬 Resistensi insulin.</li>
+                    <li>🧬 Faktor genetik.</li>
+                    <li>🏠 Gaya hidup dan lingkungan (obesitas, stres).</li>
+                    <li>🦠 Peradangan kronis.</li>
+                </ul>
+                <p>PCOS sering terkait dengan sindrom metabolik.</p>
+            </div>
+        </div>
+
+        <div id="diagnosis" class="tab">
+            <div class="card">
+                <h2>Diagnosis PCOS</h2>
+                <p>Diagnosis berdasarkan kriteria Rotterdam (setidaknya 2 dari 3):</p>
+                <ul>
+                    <li>📅 Gejala ovulasi tidak teratur.</li>
+                    <li>💇‍♀️ Tanda-tanda androgen berlebih.</li>
+                    <li>🩺 Polikistik ovarium pada USG.</li>
+                </ul>
+                <p>Konsultasikan dengan dokter untuk pemeriksaan darah (hormon, insulin), USG, dan tes lainnya. Diagnosis dini penting.</p>
+            </div>
+        </div>
+
+        <div id="pengobatan" class="tab">
+            <div class="card">
+                <h2>Pengobatan PCOS</h2>
+                <p>Pengobatan disesuaikan dengan gejala:</p>
+                <ul>
+                    <li>🏃‍♀️ Perubahan gaya hidup: Diet sehat, olahraga, manajemen stres.</li>
+                    <li>💊 Obat: Pil KB untuk mengatur siklus, metformin untuk resistensi insulin, anti-androgen untuk hirsutisme.</li>
+                    <li>👶 Perawatan kesuburan (ovulasi induksi, IVF).</li>
+                    <li>🧴 Manajemen berat badan, jerawat, dan rambut.</li>
+                    <li>🩺 Terapi hormonal atau operasi (jarang).</li>
+                </ul>
+                <p>Pengobatan jangka panjang melibatkan pemantauan kesehatan jantung dan diabetes.</p>
+            </div>
+        </div>
+
+        <div id="komplikasi" class="tab">
+            <div class="card">
+                <h2>Komplikasi PCOS</h2>
+                <p>Jika tidak dikelola, PCOS dapat menyebabkan:</p>
+                <ul>
+                    <li>🍬 Diabetes tipe 2 dan resistensi insulin.</li>
+                    <li>❤️ Penyakit jantung dan hipertensi.</li>
+                    <li>🩸 Stroke dan masalah kardiovaskular.</li>
+                    <li>😴 Sleep apnea dan gangguan tidur.</li>
+                    <li>🧠 Depresi, kecemasan, dan gangguan makan.</li>
+                    <li>👶 Infertilitas dan komplikasi kehamilan (pre-eklampsia).</li>
+                    <li>⚖️ Obesitas dan sindrom metabolik.</li>
+                </ul>
+                <p>Pemantauan rutin dapat mencegah komplikasi ini.</p>
+            </div>
+        </div>
+
+        <div id="pencegahan" class="tab">
+            <div class="card">
+                <h2>Pencegahan dan Pengelolaan PCOS</h2>
+                <p>Meskipun PCOS tidak bisa dicegah sepenuhnya, Anda bisa mengelola risiko:</p>
+                <ul>
+                    <li>🏃‍♀️ Olahraga teratur (150 menit/minggu).</li>
+                    <li>🥗 Diet seimbang rendah gula, tinggi serat.</li>
+                    <li>⚖️ Jaga berat badan ideal.</li>
+                    <li>🩺 Pemeriksaan kesehatan rutin.</li>
+                    <li>😌 Kelola stres dengan meditasi atau yoga.</li>
+                    <li>🚭 Hindari merokok dan alkohol berlebih.</li>
+                    <li>👨‍👩‍👧‍👦 Edukasi keluarga tentang genetik.</li>
+                </ul>
+                <p>Pencegahan fokus pada gaya hidup sehat untuk mengurangi gejala.</p>
+            </div>
+        </div>
+
+        <div id="mitos" class="tab">
+            <div class="card">
+                <h2>Mitos dan Fakta tentang PCOS</h2>
+                <ul>
+                    <li><strong>Mitos:</strong> PCOS hanya tentang kista ovarium. <strong>Fakta:</strong> Lebih tentang hormon dan gejala seperti menstruasi tidak teratur.</li>
+                    <li><strong>Mitos:</strong> Wanita dengan PCOS tidak bisa hamil. <strong>Fakta:</strong> Banyak yang bisa hamil dengan pengobatan.</li>
+                    <li><strong>Mitos:</strong> PCOS disebabkan oleh diet buruk saja. <strong>Fakta:</strong> Faktor genetik dan hormonal utama.</li>
+                    <li><strong>Mitos:</strong> PCOS hilang setelah menopause. <strong>Fakta:</strong> Gejala berkurang, tapi risiko kesehatan tetap.</li>
+                    <li><strong>Mitos:</strong> Semua wanita dengan PCOS gemuk. <strong>Fakta:</strong> Banyak yang kurus atau normal, tapi risiko obesitas lebih tinggi.</li>
+                </ul>
+                <p>Mengetahui fakta membantu mengatasi stigma.</p>
+            </div>
+        </div>
+
+        <div id="tips" class="tab">
+            <div class="card">
+                <h2>Tips Hidup dengan PCOS</h2>
+                <ul>
+                    <li>📓 Catat siklus menstruasi untuk memantau pola.</li>
+                    <li>🥦 Konsumsi makanan anti-inflamasi seperti sayuran hijau, ikan, dan biji-bijian.</li>
+                    <li>💪 Lakukan olahraga aerobik dan kekuatan.</li>
+                    <li>🩺 Kunjungi dokter spesialis endokrin atau ginekolog.</li>
+                    <li>👭 Bergabung komunitas dukungan PCOS.</li>
+                    <li>🧘‍♀️ Praktikkan self-care untuk kesehatan mental.</li>
+                    <li>📖 Baca buku atau sumber terpercaya tentang PCOS.</li>
+                </ul>
+                <p>Hidup dengan PCOS bisa dikelola dengan dukungan dan pengetahuan.</p>
+            </div>
+        </div>
+
+        <div id="kuis" class="tab">
+            <div class="card">
+                <h2>Kuis Interaktif: Apakah Anda Tahu tentang PCOS?</h2>
+                <div class="quiz">
+                    <div class="question">
+                        <p>1. Apa yang sering menyebabkan siklus menstruasi tidak teratur pada PCOS?</p>
+                        <input type="radio" name="q1" value="a"> Ketidakseimbangan hormon<br>
+                        <input type="radio" name="q1" value="b"> Kurang vitamin<br>
+                        <input type="radio" name="q1" value="c"> Terlalu banyak olahraga<br>
+                    </div>
+                    <div class="question">
+                        <p>2. Salah satu gejala umum PCOS adalah:</p>
+                        <input type="radio" name="q2" value="a"> Rambut rontok<br>
+                        <input type="radio" name="q2" value="b"> Pertumbuhan rambut berlebih<br>
+                        <input type="radio" name="q2" value="c"> Kulit kering<br>
+                    </div>
+                    <div class="question">
+                        <p>3. Pengobatan utama untuk PCOS meliputi:</p>
+                        <input type="radio" name="q3" value="a"> Operasi<br>
+                        <input type="radio" name="q3" value="b"> Perubahan gaya hidup dan obat<br>
+                        <input type="radio" name="q3" value="c"> Hanya diet<br>
+                    </div>
+                    <div class="question">
+                        <p>4. Komplikasi PCOS yang umum adalah:</p>
+                        <input type="radio" name="q4" value="a"> Diabetes tipe 2<br>
+                        <input type="radio" name="q4" value="b"> Alergi makanan<br>
+                        <input type="radio" name="q4" value="c"> Gangguan penglihatan<br>
+                    </div>
+                    <div class="question">
+                        <p>5. Pencegahan PCOS fokus pada:</p>
+                        <input type="radio" name="q5" value="a"> Gaya hidup sehat<br>
+                        <input type="radio" name="q5" value="b"> Operasi pencegahan<br>
+                        <input type="radio" name="q5" value="c"> Vaksinasi<br>
+                    </div>
+                    <div class="question">
+                        <p>6. Mitos: PCOS hilang setelah menopause. Fakta:</p>
+                        <input type="radio" name="q6" value="a"> Ya, hilang sepenuhnya<br>
+                        <input type="radio" name="q6" value="b"> Gejala berkurang, tapi risiko tetap<br>
+                        <input type="radio" name="q6" value="c"> Menjadi lebih parah<br>
+                    </div>
+                    <button onclick="checkQuiz()">Periksa Jawaban</button>
+                    <div id="result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 PCOS Companion - Edukasi Kesehatan Wanita
+    </div>
+
+    <script>
+        function showTab(tabId, button) {
+            const tabs = document.querySelectorAll('.tab');
+            const buttons = document.querySelectorAll('.nav button');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            button.classList.add('active');
+        }
+
+        function checkQuiz() {
+            let score = 0;
+            const answers = {
+                q1: 'a',
+                q2: 'b',
+                q3: 'b',
+                q4: 'a',
+                q5: 'a',
+                q6: 'b'
+            };
+            for (let i = 1; i <= 6; i++) {
+                const q = document.querySelector(`input[name="q${i}"]:checked`)?.value;
+                if (q === answers[`q${i}`]) score++;
+            }
+            const result = document.getElementById('result');
+            result.innerHTML = `Skor Anda: ${score}/6. ${score >= 5 ? 'Luar biasa! 🎉' : score >= 3 ? 'Bagus, tapi bisa lebih baik! 📚' : 'Coba lagi untuk belajar lebih! 💪'}`;
+        }
+    </script>
+</body>
